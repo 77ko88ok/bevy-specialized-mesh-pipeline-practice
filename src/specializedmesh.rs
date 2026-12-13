@@ -1,0 +1,1 @@
+use bevy_specialized_mesh_pipeline_practice::*;
