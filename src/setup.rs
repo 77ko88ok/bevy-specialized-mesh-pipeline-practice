@@ -1,5 +1,7 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
+use crate::specializedmesh::CustomRenderedEntity;
+
 pub fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {
 
     // position, colorをもつカスタムメッシュ
@@ -8,7 +10,7 @@ pub fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {
         RenderAssetUsages::default(),
     )
     .with_inserted_indices(
-        Indices::U32(Vec![0,1,2])
+        Indices::U32(vec![0,1,2])
     )
     .with_inserted_attribute(
         Mesh::ATTRIBUTE_POSITION,

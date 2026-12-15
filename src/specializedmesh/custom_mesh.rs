@@ -1,5 +1,10 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
+use crate::specializedmesh::CustomRenderedEntity;
+use crate::specializedmesh::pipeline::{
+    CustomMeshPipeline,
+};
+
 /// プラグイン構造体
 /// render_appにresource, render_command, queueを登録する
 
@@ -15,7 +20,7 @@ impl Plugin for CustomRenderedMeshPipelinePlugin {
 
         let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
             return;
-        }
+        };
 
         render_app
         // キャッシュ

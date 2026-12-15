@@ -1,10 +1,12 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
+use crate::specializedmesh::SHADER_ASSET_PATH;
+
 /// 特殊化パイプライン
 /// bevy標準実装のMeshPipelineと、カスタムシェーダーでセットハンドを保持する
 
-#[derivce(resource)]
-struct CustomMeshPipline {
+#[derive(Resource)]
+pub struct CustomMeshPipeline {
 
     mesh_pipeline: MeshPipeline,
     
@@ -13,17 +15,18 @@ struct CustomMeshPipline {
 }
 
 fn init_custom_mesh_pipeline(
-    mut commands: Commansds,
+    mut commands: Commands,
     asset_server: Res<AssetServer>,
+    mesh_pipeline: Res<MeshPipeline>,
 
 ) {
-    let shader_handle: Handle<Shader> - asset_server.load(SHADER_ASSET_PATH);
+    let shader_handle: Handle<Shader> = asset_server.load(SHADER_ASSET_PATH);
 
     commands.insert_resource(
-        CustomMeshPipeline[
+        CustomMeshPipeline {
             mesh_pipeline: mesh_pipeline.clone(),
-            shader_handl,
-            ]
+            shader_handle,
+        }
         );
 
 } 
@@ -63,7 +66,7 @@ impl SpecializedMeshPipeline for CustomMeshPipeline {
         // 属性配列から自動的にVertexBufferLayoutを抽出する
         let vertex_buffer_layout = layout.0.get_layout(&vertex_attributes)?;
 
-        let view_layout = self.mesh_pipeline.get_view_layout(MeshPipelineViewLayoutKey)::from(mesh_key);
+        let view_layout = self.mesh_pipeline.get_view_layout(MeshPipelineViewLayoutKey::from(mesh_key));
 
         Ok(RenderPipelineDescriptor {
 
@@ -97,17 +100,27 @@ impl SpecializedMeshPipeline for CustomMeshPipeline {
             primitive: PrimitiveState {
                 topology: mesh_key.primitive_topology(),
                 strip_index_format: mesh_key.strip_index_format(),
+                front_face: FrontFace::Ccw,
+                cull_mode: Some(Face::Back),
+                polygon_mode: PolygonMode::Fill,
+                ..default()
+            },
 
-                // つづき
-            }
+            depth_stencil: Some(DepthStencilState {
+                format: CORE_3D_DEPTH_FORMAT,
+                depth_write_enabled: Some(true),
+                depth_compare: Some(CompareFunction::GreaterEqual),
+                stencil: default(),
+                bias: default(),
+            }),
 
+            multisample: MultisampleState {
+                count: mesh_key.msaa_samples(),
+                ..default()
+            },
+            ..default()
 
         }
-        
         )
-
-
     }
-
-    
 }
