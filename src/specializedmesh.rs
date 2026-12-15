@@ -4,7 +4,8 @@ pub mod custom_mesh;
 pub mod pipeline;
 pub mod queue;
 
-pub const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline_annotated.wesl";
+// pub const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline_annotated.wesl";
+pub const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline.wesl";
 
 
 // 描画コマンドのタプル

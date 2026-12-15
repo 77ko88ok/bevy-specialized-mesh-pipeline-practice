@@ -40,6 +40,24 @@ pub fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {
         );
     }
 
+    commands.spawn(
+        (
+            CustomRenderedEntity,
+            Mesh3d(
+                meshes.add(
+                    Rectangle::new(0.5, 0.5)
+                    .mesh()
+                    .build()
+                    .with_removed_attribute(Mesh::ATTRIBUTE_NORMAL)
+                    .with_removed_attribute(Mesh::ATTRIBUTE_UV_0)
+                    .compressed_mesh(&MeshCompressionArgs::regular())
+                    .unwrap(),
+                ),
+            ),
+            Transform::from_xyz(0.0, -1.0 / 3.0, -1.0),
+        )
+    );
+
     // カメラ
     commands.spawn(
         (
