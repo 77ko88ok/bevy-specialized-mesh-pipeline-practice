@@ -1,6 +1,6 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
-use crate::specializedmesh::CustomRenderedEntity;
+use crate::specializedmesh::custom_mesh::CustomRenderedEntity;
 
 pub fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {
 

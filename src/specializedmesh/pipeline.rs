@@ -14,7 +14,7 @@ pub struct CustomMeshPipeline {
 
 }
 
-fn init_custom_mesh_pipeline(
+pub fn init_custom_mesh_pipeline(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     mesh_pipeline: Res<MeshPipeline>,

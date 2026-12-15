@@ -1,6 +1,7 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
 mod specializedmesh;
+use specializedmesh::custom_mesh::CustomRenderedMeshPipelinePlugin;
 
 mod setup;
 use setup::setup;

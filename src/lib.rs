@@ -87,7 +87,7 @@ pub use bevy::{
             RenderPipelineDescriptor,
             SpecializedMeshPipeline,
             SpecializedMeshPipelineError,
-            SpecializedComputePipelines,
+            SpecializedMeshPipelines,
             VertexState,
         },
 

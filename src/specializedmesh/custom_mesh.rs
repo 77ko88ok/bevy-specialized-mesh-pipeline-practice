@@ -1,14 +1,28 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
-use crate::specializedmesh::CustomRenderedEntity;
 use crate::specializedmesh::pipeline::{
     CustomMeshPipeline,
 };
+use crate::specializedmesh::queue::{
+    PendingCustomMeshQueues,
+    queue_custom_mesh_pipeline,
+};
+use crate::specializedmesh::DrawSpecializedPipelineCommands;
+use crate::specializedmesh::pipeline::init_custom_mesh_pipeline;
+
+
+
+#[derive(Clone, Component, ExtractComponent)]
+#[require(VisibilityClass)]
+#[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
+#[extract_app(RenderApp)]
+pub struct CustomRenderedEntity;
+
 
 /// プラグイン構造体
 /// render_appにresource, render_command, queueを登録する
 
-struct CustomRenderedMeshPipelinePlugin;
+pub struct CustomRenderedMeshPipelinePlugin;
 
 impl Plugin for CustomRenderedMeshPipelinePlugin {
 
@@ -24,7 +38,7 @@ impl Plugin for CustomRenderedMeshPipelinePlugin {
 
         render_app
         // キャッシュ
-        .init_resource::<SpecializedMeshPipeline<CustomMeshPipeline>>()
+        .init_resource::<SpecializedMeshPipelines<CustomMeshPipeline>>()
 
         .init_resource::<PendingCustomMeshQueues>()
 
@@ -40,7 +54,7 @@ impl Plugin for CustomRenderedMeshPipelinePlugin {
         .add_systems(
             Render,
             queue_custom_mesh_pipeline.in_set(
-                RenderSystems::Queues
+                RenderSystems::Queue
             ),
         );
 

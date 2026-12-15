@@ -6,12 +6,6 @@ pub mod queue;
 
 pub const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline_annotated.wesl";
 
-#[derive(Clone, Component, ExtractComponent)]
-#[require(VisibilityClass)]
-#[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
-#[extract_app(RenderApp)]
-pub struct CustomRenderedEntity;
-
 
 // 描画コマンドのタプル
 pub type DrawSpecializedPipelineCommands = (
@@ -21,4 +15,5 @@ pub type DrawSpecializedPipelineCommands = (
     SetMeshBindGroup<2>, // メッシュtranfromのユニフォーム
     DrawMesh, // VBO/IBOバインドとpass.draw_indexedを発行
 );
+
 

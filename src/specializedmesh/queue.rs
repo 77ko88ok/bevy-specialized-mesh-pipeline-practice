@@ -1,17 +1,23 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
+use crate::specializedmesh::pipeline::CustomMeshPipeline;
+use crate::specializedmesh::custom_mesh::CustomRenderedEntity;
+use crate::specializedmesh::DrawSpecializedPipelineCommands;
+
+
+
 #[derive(Default, Deref, DerefMut, Resource)]
-struct PendingCustomMeshQueues(pub PendingQueues);
+pub struct PendingCustomMeshQueues(pub PendingQueues);
 
 // 可視状態にある CustomRenderedEntityのメッシュを抽出
 // トポロジーに応じたパイプラインを特殊化
 // Opaque3dフェーズにバッチ可能なメッシュアイテムをqueueに登録する
 
-fn queue_custom_mesh_pipeline(
+pub fn queue_custom_mesh_pipeline(
 
     pipeline_cache: Res<PipelineCache>,
     
-    custom_mesh_pipeline: ResM<CustomMeshPipeline>,
+    custom_mesh_pipeline: Res<CustomMeshPipeline>,
     
     (
         mut opaque_render_phases, 
@@ -83,7 +89,7 @@ fn queue_custom_mesh_pipeline(
             };
 
             let Some(mesh) = render_meshes.get(mesh_instance.mesh_asset_id()) else {
-                continue:
+                continue;
             };
 
             let Some(mesh_slabs) = mesh_allocator.mesh_slabs(&mesh_instance.mesh_asset_id()) else {
