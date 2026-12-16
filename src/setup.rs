@@ -5,6 +5,7 @@ use crate::specializedmesh::custom_mesh::CustomRenderedEntity;
 pub fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {
 
     // position, colorをもつカスタムメッシュ
+    // 単純なサンプルとして３つの三角形を作成する
     let mesh = Mesh::new(
         PrimitiveTopology::TriangleList,
         RenderAssetUsages::default(),
