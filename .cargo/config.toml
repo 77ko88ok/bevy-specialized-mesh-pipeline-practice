@@ -6,6 +6,24 @@ codegen-backend = true
 
 [profile.dev]
 codegen-backend = "cranelift"
+# opt-level = 0
+# debug = "line-tables-only"
+# incremental = true
 
 [profile.dev.package."*"]
-codegen-backend = "cranelift" #"llvm"
+codegen-backend = "cranelift"
+# opt-level = 0
+# debug = "line-tables-only"
+# incremental = true
+
+[profile.debug]
+codegen-backend = "llvm"
+# opt-level = 0
+# debug = "line-tables-only"
+# incremental = true
+
+[profile.debug.package."*"]
+codegen-backend = "llvm"
+# opt-level = 0
+# debug = "line-tables-only"
+# incremental = true
