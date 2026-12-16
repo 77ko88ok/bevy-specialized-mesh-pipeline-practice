@@ -36,28 +36,42 @@ use bevy::{
     },
 };
 
+const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline.wesl";
 
-// debug 
-use bevy::input::common_conditions::input_toggle_active;
+
+#[cfg(feature = "debug")]
+use bevy::log::{
+    LogPlugin,
+};
+#[cfg(feature = "debug")]
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
 
-const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline.wesl";
-
 fn main() {
-    App::new()
-        .add_plugins(DefaultPlugins)
+    let mut app = App::new();
 
-        .add_plugins(EguiPlugin::default())
-        .add_plugins(
-            WorldInspectorPlugin::default().run_if(input_toggle_active(true, KeyCode::Escape)),
-        )
+    #[cfg(feature = "debug")]
+    app
+    .add_plugins(
+        DefaultPlugins.set(
+            LogPlugin {
+                filter: "wgpu=info, bevy_render=info, bevy_ecs=info".to_string(),
+                ..Default::default()
+            }
+        ),
+    )
+    .add_plugins(EguiPlugin::default())
+    .add_plugins(WorldInspectorPlugin::default());
 
+    #[cfg(not(feature = "debug"))]
+    app.add_plugins(DefaultPlugins);
 
-        .add_plugins(CustomRenderedMeshPipelinePlugin)
-        .add_systems(Startup, setup)
-        .run();
+    app
+    .add_plugins(CustomRenderedMeshPipelinePlugin)
+    .add_systems(Startup, setup)
+    .run();
 }
+
 
 /// Spawns the objects in the scene.
 fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>) {

@@ -1,14 +1,11 @@
 use bevy_specialized_mesh_pipeline_practice::*;
 
-// /* debug
 #[cfg(feature = "debug")]
 use bevy::log::{
     LogPlugin,
-    Level,
 };
 #[cfg(feature = "debug")]
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
-// */
 
 
 fn main() {
@@ -17,13 +14,9 @@ fn main() {
     #[cfg(feature = "debug")]
     app
     .add_plugins(
-        #[cfg(feature = "debug")]
         DefaultPlugins.set(
             LogPlugin {
-                // level: Level::,
                 filter: "wgpu=info, bevy_render=info, bevy_ecs=info".to_string(),
-                // custom_layer: |_| None,
-                // fmt_layer: |_| None,
                 ..Default::default()
             }
         ),
@@ -114,21 +107,21 @@ pub const SHADER_ASSET_PATH: &str = "shaders/specialized_mesh_pipeline.wesl";
 
 
 // 描画コマンドのタプル
-pub type DrawSpecializedPipelineCommands = (
-    SetItemPipeline, // 特殊化パイプライン
-    SetMeshViewBindGroup<0>, // Group 0: カメラ・ビュー行列
-    SetMeshViewEmptyBindGroup<1>, // Group 1:空のマテリアル
-    SetMeshBindGroup<2>, // メッシュtranfromのユニフォーム
-    DrawMesh, // VBO/IBOバインドとpass.draw_indexedを発行
-);
+//pub type DrawSpecializedPipelineCommands = (
+//    SetItemPipeline, // 特殊化パイプライン
+//    SetMeshViewBindGroup<0>, // Group 0: カメラ・ビュー行列
+//    SetMeshViewEmptyBindGroup<1>, // Group 1:空のマテリアル
+//   SetMeshBindGroup<2>, // メッシュtranfromのユニフォーム
+//    DrawMesh, // VBO/IBOバインドとpass.draw_indexedを発行
+//);
 
 // custom_mesh
 
-#[derive(Clone, Component, ExtractComponent)]
-#[require(VisibilityClass)]
-#[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
-#[extract_app(RenderApp)]
-pub struct CustomRenderedEntity;
+// #[derive(Clone, Component, ExtractComponent)]
+// #[require(VisibilityClass)]
+// #[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
+// #[extract_app(RenderApp)]
+// pub struct CustomRenderedEntity;
 
 
 /// プラグイン構造体
@@ -174,6 +167,22 @@ impl Plugin for CustomRenderedMeshPipelinePlugin {
 
 }
 
+#[derive(Clone, Component, ExtractComponent)]
+#[require(VisibilityClass)]
+#[component(on_add = visibility::add_visibility_class::<CustomRenderedEntity>)]
+#[extract_app(RenderApp)]
+pub struct CustomRenderedEntity;
+
+// 描画コマンドのタプル
+pub type DrawSpecializedPipelineCommands = (
+    SetItemPipeline, // 特殊化パイプライン
+    SetMeshViewBindGroup<0>, // Group 0: カメラ・ビュー行列
+    SetMeshViewEmptyBindGroup<1>, // Group 1:空のマテリアル
+    SetMeshBindGroup<2>, // メッシュtranfromのユニフォーム
+    DrawMesh, // VBO/IBOバインドとpass.draw_indexedを発行
+);
+
+
 // queue
 #[derive(Default, Deref, DerefMut, Resource)]
 pub struct PendingCustomMeshQueues(pub PendingQueues);
@@ -207,7 +216,7 @@ pub fn queue_custom_mesh_pipeline(
         render_mesh_instances
     ): (
         Res<RenderAssets<RenderMesh>>,
-        Res<RenderMeshInstances>
+        Res<RenderMeshInstances>,
     ),
 
     mut change_tick: Local<Tick>,
@@ -324,15 +333,19 @@ pub fn queue_custom_mesh_pipeline(
 
 // pipeline
 
-
+// This contains the state needed to specialize a mesh pipeline
 #[derive(Resource)]
 pub struct CustomMeshPipeline {
-
-    mesh_pipeline: MeshPipeline,
-    
-    shader_handle: Handle<Shader>,
-
+    /// The base mesh pipeline defined by bevy
+    ///
+    /// This isn't required, but if you want to use a bevy `Mesh` it's easier when you
+    /// have access to the base `MeshPipeline` that bevy already defines
+    pub mesh_pipeline: MeshPipeline,
+    /// Stores the shader used for this pipeline directly on the pipeline.
+    /// This isn't required, it's only done like this for simplicity.
+    pub shader_handle: Handle<Shader>,
 }
+
 
 pub fn init_custom_mesh_pipeline(
     mut commands: Commands,
@@ -350,6 +363,8 @@ pub fn init_custom_mesh_pipeline(
         );
 
 } 
+
+
 
 /// トレイト実装
 /// meshのトポロジーや頂点属性レイアウトに応じて動的に生成
