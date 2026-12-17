@@ -63,6 +63,16 @@ impl SpecializedMeshPipeline for CustomMeshPipeline {
 
         }
 
+        // カラー属性を持っているものを検出し、シェーダー定義を有効にする
+        // !! ここを書き損じて、三角形のカラーが表示されなかった !!
+        // とても良い教訓だった
+        if layout.0.contains(Mesh::ATTRIBUTE_COLOR) {
+            shader_defs.push("VERTEX_COLORS".into());
+            // シェーダーのロケーションと合致させる
+            vertex_attributes.push(Mesh::ATTRIBUTE_COLOR.at_shader_location(1));
+        }
+        
+
         // 属性配列から自動的にVertexBufferLayoutを抽出する
         let vertex_buffer_layout = layout.0.get_layout(&vertex_attributes)?;
 
